@@ -22,13 +22,26 @@
 
   Device tree for Android 5.1 (CM 12.1) on Samsung Galaxy Xcover 2
   (GT-S7710, a.k.a. skomer).
-  Work in progress. Based on the CM 11 tree by flxo, with parts taken
-  from the sibling platform "golden" (Galaxy S3 Mini GT-I8190).
+
+  Based on the CM 11 tree by flxo, with parts taken from the sibling
+  platform "golden" (Galaxy S3 Mini GT-I8190).
+
+  Works: display, touch, sensors, Wi-Fi, Bluetooth, audio, mobile network,
+  camera (photo, video, camera button), flashlight (volume key hold with
+  the screen off), hardware H.264 decoding.
+  Known issues: see the notes of each release.
+  Prebuilt zips and twrp.tar: see Releases.
 
   Platform changes (frameworks/base, frameworks/av, frameworks/native,
   system/core, build, Camera2, Settings, Telephony) are NOT forked.
   They are stored here as git patches in patches/ and applied with
   patches/apply.sh.
+
+* Requirements
+
+  - Ubuntu 16.04 (used in a VM), about 100 GB of free disk space
+  - Oracle JDK 7 
+  - Sources synced from LineageOS cm-12.1 in 2026 (BUILD_ID LMY49J)
 
 * How To Build
 
@@ -61,7 +74,14 @@
 
   - Apply platform patches (once, on a clean tree)
 
+  git am needs a configured identity:
+
+  $ git config --global user.name "Your Name"
+  $ git config --global user.email "you@example.com"
   $ bash device/samsung/skomer/patches/apply.sh
+
+  If a patch fails: run "git am --abort" in the affected directory,
+  reset the tree (repo sync -l) and start again.
 
 
   - Setup environment
@@ -75,10 +95,22 @@
   $ export USE_CCACHE=1
   $ mka bacon
 
+* Install
+
+  Be on the latest stock baseband (S7710XXAMB6), flash twrp.tar from
+  Releases with Odin (AP/PDA slot), back up EFS/modemfs, flash the ROM
+  zip in TWRP and wipe /data. EFS backup commands: see the release notes
+  or the XDA thread.
+
 * Notes
 
   patches/golden-reference contains patches from the golden tree
   (NovaFusion), kept for reference only. They are not applied.
+
+* License
+
+  Apache 2.0 (see header). The kernel is GPLv2. Proprietary blobs in
+  vendor/ belong to Samsung and the respective vendors.
 
 * Thanks
 
@@ -87,6 +119,7 @@
   CyanogenMod / LineageOS
   NovaFusion (golden)
   VanirAOSP (kernel)
+  golden-guy (golden vendor)
   alquez
   modpunk
   dudeman1996
@@ -95,3 +128,4 @@
   marcin
   diego-ch
   maclaw
+  Claude (Anthropic AI assistant): help with patches and build debugging
