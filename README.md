@@ -15,15 +15,16 @@ Known issues:
 - Mobile network: one tested unit registers on no network ("emergency calls only") although it works on stock. Another unit had no network/IMEI until stock firmware S7710XXAMB6 was flashed first.
 
 ## Repositories
-- device: this repo, branch `lineage-14.1`
-- kernel: https://github.com/egorgr82/android_kernel_samsung_skomer , branch `lineage-14.1`
-- vendor: https://github.com/egorgr82/android_vendor_samsung_skomer , branch `lineage-14.1`
+Add this to `.repo/local_manifests/skomer.xml` and run `repo sync`:
 
-    git clone -b lineage-14.1 https://github.com/egorgr82/android_device_samsung_skomer device/samsung/skomer
-    git clone -b lineage-14.1 https://github.com/egorgr82/android_kernel_samsung_skomer kernel/samsung/skomer
-    git clone -b lineage-14.1 https://github.com/egorgr82/android_vendor_samsung_skomer vendor/samsung/skomer
-
-Other dependencies are listed in `lineage.dependencies`.
+    <?xml version="1.0" encoding="UTF-8"?>
+    <manifest>
+      <project name="LineageOS/android_external_stlport" path="external/stlport" remote="github" revision="cm-14.1" />
+      <project name="3liteking148/android_hardware_u8500" path="hardware/u8500" remote="github" revision="cm-14.1" />
+      <project name="egorgr82/android_device_samsung_skomer" path="device/samsung/skomer" remote="github" revision="lineage-14.1" />
+      <project name="egorgr82/android_kernel_samsung_skomer" path="kernel/samsung/skomer" remote="github" revision="lineage-14.1" />
+      <project name="egorgr82/android_vendor_samsung_skomer" path="vendor/samsung/skomer" remote="github" revision="lineage-14.1" />
+    </manifest>
 
 ## Building
 Apply the platform patches once on a clean, freshly synced tree:
