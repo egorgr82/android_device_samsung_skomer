@@ -1,0 +1,6 @@
+prebuilt/janice.img
+prebuilt/updater-script-janice
+*.orig
+*.rej
+*~
+prebuilt/modules

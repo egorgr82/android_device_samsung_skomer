@@ -1,0 +1,6 @@
+type skomerparts_sysfs, file_type;
+allow system_app skomerparts_sysfs:file { open getattr read write create lock };
+allow init skomerparts_sysfs:file { open getattr setattr read write create lock };
+allow init skomerparts_sysfs:file relabelto;
+allow kernel skomerparts_sysfs:file relabelto;
+allow healthd skomerparts_sysfs:file { open getattr read };
