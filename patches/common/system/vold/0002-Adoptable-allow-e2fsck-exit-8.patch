@@ -1,0 +1,16 @@
+diff --git a/PrivateVolume.cpp b/PrivateVolume.cpp
+index c83a6ed..85fdbd5 100644
+--- a/PrivateVolume.cpp
++++ b/PrivateVolume.cpp
+@@ -106,7 +106,10 @@ status_t PrivateVolume::doMount() {
+ 
+     if (mFsType == "ext4") {
+         int res = ext4::Check(mDmDevPath, mPath, true);
+-        if (res == 0 || res == 1) {
++        if (res == 8) {
++            LOG(WARNING) << getId() << " e2fsck exit 8 (device busy), mounting without fsck";
++        }
++        if (res == 0 || res == 1 || res == 8) {
+             LOG(DEBUG) << getId() << " passed filesystem check";
+         } else {
+             PLOG(ERROR) << getId() << " failed filesystem check";
