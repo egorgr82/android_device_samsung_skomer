@@ -1,0 +1,35 @@
+diff --git a/init/init.cpp b/init/init.cpp
+index 7a37059..dc1f667 100755
+--- a/init/init.cpp
++++ b/init/init.cpp
+@@ -366,7 +366,7 @@ static void export_kernel_boot_props() {
+         { "ro.boot.mode",       "ro.bootmode",   "unknown", },
+         { "ro.boot.baseband",   "ro.baseband",   "unknown", },
+         { "ro.boot.bootloader", "ro.bootloader", "unknown", },
+-        { "ro.boot.hardware",   "ro.hardware",   "unknown", },
++        { "ro.boot.hardware",   "ro.hardware",   "samsungskomer", },
+ #ifndef IGNORE_RO_BOOT_REVISION
+         { "ro.boot.revision",   "ro.revision",   "0", },
+ #endif
+@@ -457,7 +457,9 @@ static selinux_enforcing_status selinux_status_from_cmdline() {
+ static bool selinux_is_enforcing(void)
+ {
+     if (ALLOW_PERMISSIVE_SELINUX) {
+-        return selinux_status_from_cmdline() == SELINUX_ENFORCING;
++        // skomer: the Samsung bootloader drops the boot.img cmdline, so default to permissive
++        (void)selinux_status_from_cmdline();
++        return false;
+     }
+     return true;
+ }
+@@ -618,8 +620,8 @@ int main(int argc, char** argv) {
+     // that the SELinux policy has been loaded.
+     if (is_first_stage) {
+         if (restorecon("/init") == -1) {
+-            ERROR("restorecon failed: %s\n", strerror(errno));
+-            security_failure();
++            // skomer: rootfs (ramfs) has no xattr support in this 3.0 kernel
++            ERROR("restorecon failed (ignored): %s\n", strerror(errno));
+         }
+         char* path = argv[0];
+         char* args[] = { path, const_cast<char*>("--second-stage"), nullptr };
