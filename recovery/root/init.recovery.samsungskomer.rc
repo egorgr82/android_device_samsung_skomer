@@ -1,0 +1,14 @@
+on init
+    write /sys/devices/platform/ab8500-i2c.0/ab8500-usb.0/boot_time_device 1
+    write /sys/devices/platform/ab8505-i2c.0/ab8500-usb.0/boot_time_device 1
+
+on init
+    chmod 0755 /sbin
+    setprop persist.sys.root_access 3
+
+service fixscreen /sbin/busybox sh -c "sleep 6; stop recovery; sleep 2; start recovery"
+    oneshot
+    disabled
+
+on boot
+    start fixscreen

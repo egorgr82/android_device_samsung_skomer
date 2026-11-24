@@ -4,3 +4,5 @@ prebuilt/updater-script-janice
 *.rej
 *~
 prebuilt/modules
+recovery/root/adb_keys
+recovery/root/adb_keys

@@ -161,7 +161,7 @@ CHARGING_ENABLED_PATH := /sys/class/power_supply/battery/batt_lp_charging
 BOARD_GLOBAL_CFLAGS += -DNEEDS_VECTORIMPL_SYMBOLS -DADD_LEGACY_ACQUIRE_BUFFER_SYMBOL
 
 # Recovery
-#RECOVERY_VARIANT := twrp
+RECOVERY_VARIANT := twrp
 BOARD_UMS_LUNFILE := "/sys/devices/platform/musb-ux500.0/musb-hdrc/gadget/lun0/file"
 TARGET_USE_CUSTOM_LUN_FILE_PATH := "/sys/devices/platform/musb-ux500.0/musb-hdrc/gadget/lun%d/file"
 TARGET_RECOVERY_FSTAB := device/samsung/skomer/rootdir/fstab.samsungskomer
@@ -176,7 +176,7 @@ BOARD_HAS_DOWNLOAD_MODE := true
 
 # TWRP Recovery defines
 DEVICE_RESOLUTION := 480x800
-TW_THEME := portrait_mdpi
+TW_THEME := portrait_hdpi
 TARGET_RECOVERY_FORCE_PIXEL_FORMAT := RGB_565
 TARGET_USERIMAGES_USE_EXT4 := true
 RECOVERY_SDCARD_ON_DATA := true
@@ -198,7 +198,7 @@ TW_CRYPTO_MNT_POINT := "/data"
 TW_CRYPTO_FS_OPTIONS := "noatime,nosuid,nodev,discard,noauto_da_alloc,journal_async_commit,errors=panic    wait,check"
 TW_CRYPTO_FS_FLAGS := "0x00000406"
 TW_CRYPTO_KEY_LOC := "footer"
-
+TW_DEFAULT_EXTERNAL_STORAGE := true
 # SELinux
 #BOARD_SEPOLICY_DIRS += \
 #	device/samsung/skomer/sepolicy
@@ -216,3 +216,7 @@ KERNEL_MISSING_CLOCK_BOOTTIME_ALARM := true
 TARGET_NEEDS_PLATFORM_TEXT_RELOCATIONS := true
 
 POLICYVERS := 26
+
+TW_NO_SCREEN_BLANK := true
+TW_NO_SCREEN_TIMEOUT := true
+TW_MAX_BRIGHTNESS := 255
