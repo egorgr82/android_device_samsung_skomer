@@ -1,0 +1,17 @@
+diff --git a/linker/debugger.cpp b/linker/debugger.cpp
+index d4c7928..c10a251 100644
+--- a/linker/debugger.cpp
++++ b/linker/debugger.cpp
+@@ -293,6 +293,12 @@ static void debuggerd_signal_handler(int signal_number, siginfo_t* info, void*)
+ 
+   int rc = syscall(SYS_rt_tgsigqueueinfo, getpid(), gettid(), signal_number, info);
+   if (rc != 0) {
++    // Old kernels (3.0.x) refuse rt_tgsigqueueinfo from inside the process;
++    // fall back to tgkill so debuggerd still sees the fatal signal.
++    signal(signal_number, SIG_DFL);
++    rc = tgkill(getpid(), gettid(), signal_number);
++  }
++  if (rc != 0) {
+     __libc_format_log(ANDROID_LOG_FATAL, "libc", "failed to resend signal during crash: %s",
+                       strerror(errno));
+     _exit(0);

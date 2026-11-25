@@ -1,0 +1,42 @@
+--- a/media/libstagefright/omx/OMXNodeInstance.cpp
++++ b/media/libstagefright/omx/OMXNodeInstance.cpp
+@@ -843,7 +843,8 @@
+                 params, portIndex, false /* copyToOmx */, false /* copyFromOmx */, NULL);
+     }
+ 
+-    OMX_BUFFERHEADERTYPE *header;
++    OMX_BUFFERHEADERTYPE hdrInit = {};
++    OMX_BUFFERHEADERTYPE *header = &hdrInit;
+ 
+     OMX_ERRORTYPE err = OMX_UseBuffer(
+             mHandle, &header, portIndex, buffer_meta,
+@@ -971,7 +972,8 @@
+ 
+     BufferMeta *bufferMeta = new BufferMeta(graphicBuffer, portIndex);
+ 
+-    OMX_BUFFERHEADERTYPE *header;
++    OMX_BUFFERHEADERTYPE hdrInit = {};
++    OMX_BUFFERHEADERTYPE *header = &hdrInit;
+ 
+     OMX_VERSIONTYPE ver;
+     ver.s.nVersionMajor = 1;
+@@ -1278,7 +1280,8 @@
+ 
+     BufferMeta *buffer_meta = new BufferMeta(size, portIndex);
+ 
+-    OMX_BUFFERHEADERTYPE *header;
++    OMX_BUFFERHEADERTYPE hdrInit = {};
++    OMX_BUFFERHEADERTYPE *header = &hdrInit;
+ 
+     OMX_ERRORTYPE err = OMX_AllocateBuffer(
+             mHandle, &header, portIndex, buffer_meta, size);
+@@ -1356,7 +1359,8 @@
+             (portIndex == kPortIndexOutput) && copy /* copyFromOmx */,
+             NULL /* data */);
+ 
+-    OMX_BUFFERHEADERTYPE *header;
++    OMX_BUFFERHEADERTYPE hdrInit = {};
++    OMX_BUFFERHEADERTYPE *header = &hdrInit;
+ 
+     OMX_ERRORTYPE err = OMX_AllocateBuffer(
+             mHandle, &header, portIndex, buffer_meta, allottedSize);
