@@ -8,11 +8,22 @@ Based on the Galaxy S3 Mini (GT-I8190, golden) (and Galaxy Ace 2 / codina) tree.
 Tested on two GT-S7710 units.
 
 Working: display, brightness, sensors, Wi-Fi, Wi-Fi hotspot, Bluetooth, audio, camera,
-video recording, hardware H.264 decoding, mobile data, adoptable storage on the SD card, sleep/wake.
+video recording, mobile data, adoptable storage on the SD card, sleep/wake,
+hardware H.264 decoding (works, but with issues, see below).
 
 Known issues:
-- UI is janky while LiveDisplay uses a color temperature other than 6500K (evening/night mode, or auto mode in the evening). With LiveDisplay off or in day mode it is smooth.
-- Mobile network: one tested unit registers on no network ("emergency calls only") although it works on stock. Another unit had no network/IMEI until stock firmware S7710XXAMB6 was flashed first.
+- Hardware H.264 decoding: 720p in NewPipe flickers green and shows jerky/repeated
+  frames. 480p and lower play fine.
+- Telegram video messages recording (round videos) do not work.
+- Screen recording does not work (this includes scrcpy). SurfaceFlinger stalls
+  when the recorder starts; most likely a problem with the closed-source
+  gralloc/hwcomposer blobs. Not solved.
+- Miracast does not work.
+- LiveDisplay is off by default. If you turn it on and the color temperature is
+  not 6500K (night mode, or auto mode in the evening), the UI gets janky.
+- Mobile network: one tested unit registers on no network ("emergency calls only")
+  although it works on stock. Another unit had no network/IMEI until stock
+  firmware S7710XXAMB6 was flashed first.
 
 ## Repositories
 Add this to `.repo/local_manifests/skomer.xml` and run `repo sync`:
@@ -22,7 +33,7 @@ Add this to `.repo/local_manifests/skomer.xml` and run `repo sync`:
       <project name="LineageOS/android_external_stlport" path="external/stlport" remote="github" revision="cm-14.1" />
       <project name="3liteking148/android_hardware_u8500" path="hardware/u8500" remote="github" revision="cm-14.1" />
       <project name="egorgr82/android_device_samsung_skomer" path="device/samsung/skomer" remote="github" revision="lineage-14.1" />
-      <project name="egorgr82/android_kernel_samsung_skomer" path="kernel/samsung/skomer" remote="github" revision="lineage-14.1" />
+      <project name="egorgr82/kernel_samsung_skomer" path="kernel/samsung/skomer" remote="github" revision="lineage-14.1" />
       <project name="egorgr82/android_vendor_samsung_skomer" path="vendor/samsung/skomer" remote="github" revision="lineage-14.1" />
     </manifest>
 
@@ -33,6 +44,12 @@ Apply the platform patches once on a clean, freshly synced tree:
     ./patch.sh      # choose "a" (Lineage)
 
 Then: `source build/envsetup.sh && lunch lineage_skomer-userdebug && make bacon`
+
+## Installation
+1. If your modem/IMEI do not work, flash stock firmware first (e.g. S7710XXAMB6).
+2. Back up efs and modemfs.
+3. In TWRP: wipe data/cache, install the zip (about 3-4 minutes), reboot.
+Custom TWRP 3.1.1 build can read an adopted SD card, but keep backups on internal storage.
 
 ## Notable workarounds (kernel 3.0.31 vs Android 7.1)
 Kernel (branch `lineage-14.1`): SELinux enabled (policy version 26 is the maximum), `xt_owner`, `IDLETIMER`, UID range support in `fib_rules` (needed by netd 7.1).
